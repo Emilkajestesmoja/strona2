@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Większa niż Słońce...</title>
+    <style>
+        /* --- GŁÓWNE STYLE STRONY --- */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* Ciemnoniebieskie, kosmiczne tło */
+            background: #0c0f21;
+            color: #f0f0f0; /* Jasny kolor tekstu dla kontrastu */
+            overflow: hidden; /* Ukrywa paski przewijania */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- TŁO Z MIGOCZĄCYMI GWIAZDAMI --- */
+        /* Stworzone za pomocą wielu cieni (box-shadow) dla wydajności */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+        }
+        
+        /* Małe gwiazdy */
+        .stars::after {
+            content: "";
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            background: #fff;
+            box-shadow: 
+                15vw 83vh #fff, 89vw 22vh #fff, 72vw 21vh #fff, 6vw 9vh #fff, 
+                84vw 33vh #fff, 51vw 34vh #fff, 83vw 66vh #fff, 55vw 80vh #fff, 
+                15vw 98vh #fff, 68vw 85vh #fff, 3vw 12vh #fff, 37vw 61vh #fff,
+                95vw 5vh #fff, 45vw 45vh #fff, 29vw 78vh #fff, 5vw 55vh #fff;
+            animation: twinkle 1.5s infinite alternate;
+        }
+
+        /* Średnie gwiazdy */
+        .stars::before {
+            content: "";
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #fff;
+            box-shadow: 
+                8vw 15vh #fff, 91vw 44vh #fff, 42vw 81vh #fff, 16vw 39vh #fff, 
+                94vw 93vh #fff, 71vw 64vh #fff, 23vw 76vh #fff, 65vw 10vh #fff;
+            animation: twinkle 2.5s infinite alternate;
+        }
+
+        /* Animacja migotania */
+        @keyframes twinkle {
+            from { opacity: 0.4; }
+            to { opacity: 1; }
+        }
+
+        /* --- GŁÓWNY KONTENER NA TREŚĆ --- */
+        .space-container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* --- SŁOŃCE U GÓRY --- */
+        .sun {
+            position: absolute;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, #ffeb3b, #ffc107, #ff9800);
+            border-radius: 50%;
+            box-shadow: 0 0 80px rgba(255, 193, 7, 0.8), 0 0 120px rgba(255, 152, 0, 0.6);
+            animation: sun-glow 5s infinite ease-in-out;
+            z-index: 1;
+        }
+        
+        @keyframes sun-glow {
+            0%, 100% { transform: translateX(-50%) scale(1); box-shadow: 0 0 80px rgba(255, 193, 7, 0.8), 0 0 120px rgba(255, 152, 0, 0.6); }
+            50% { transform: translateX(-50%) scale(1.05); box-shadow: 0 0 90px rgba(255, 193, 7, 1), 0 0 140px rgba(255, 152, 0, 0.8); }
+        }
+
+        /* --- ZIEMIA NA DOLE --- */
+        .earth {
+            position: absolute;
+            bottom: -150px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle at 30% 30%, #aadaff, #2a8dcc, #0a3d62);
+            border-radius: 50%;
+            box-shadow: inset -30px -30px 50px rgba(0,0,0,0.8), 0 0 60px rgba(42, 141, 204, 0.5);
+            z-index: 1;
+        }
+
+        /* --- GŁÓWNY NAPIS --- */
+        h1 {
+            font-size: 3.2rem;
+            margin: 0 0 40px 0;
+            /* Delikatna poświata, pasująca do Słońca */
+            text-shadow: 0 0 10px #fff, 0 0 20px #ffc107;
+            animation: fadeInText 2s ease-out;
+        }
+        
+        @keyframes fadeInText {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- LINK Z SERDUSZKIEM --- */
+        .heart-link {
+            text-decoration: none;
+            font-size: 5rem;
+            color: #ff6b81; /* Słodki, czerwono-różowy kolor */
+            display: inline-block;
+            animation: beat 1.5s infinite ease-in-out;
+            transition: transform 0.2s;
+            text-shadow: 0 0 20px #ff1744;
+        }
+
+        .heart-link:hover {
+            transform: scale(1.15);
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Poprawki dla mniejszych ekranów (telefonów) */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            .heart-link {
+                font-size: 4rem;
+            }
+            .sun {
+                width: 150px;
+                height: 150px;
+                top: -80px;
+            }
+            .earth {
+                width: 150px;
+                height: 150px;
+                bottom: -100px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Tło z gwiazdami -->
+    <div class="stars"></div>
+    
+    <!-- Słońce (element tła) -->
+    <div class="sun"></div>
+    
+    <!-- Ziemia (element tła) -->
+    <div class="earth"></div>
+
+    <!-- Główna treść strony -->
+    <div class="space-container">
+        <h1>Moja miłość jest większa od słońca</h1>
+        
+        <!-- Serduszko prowadzące do trzeciej strony -->
+        <a href="https://emilkajestesmoja.github.io/strona3/" class="heart-link" title="Co jest dalej?">
+            ❤ -->
+        </a>
+    </div>
+
+</body>
+</html>
